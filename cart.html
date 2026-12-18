@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Корзина учебного интернет-магазина ShopProject.">
+    <title>Корзина — ShopProject</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/cart.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-header__logo" href="index.html" aria-label="ShopProject — главная страница">Shop<span class="site-header__accent">Project</span></a>
+        <nav class="site-nav" aria-label="Основная навигация">
+          <ul class="site-nav__list">
+            <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="product.html">Товары</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заявка</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <ol class="breadcrumbs__list">
+          <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="index.html">Главная</a></li>
+          <li class="breadcrumbs__item" aria-current="page">Корзина</li>
+        </ol>
+      </nav>
+      <section class="inner-hero" aria-labelledby="cart-title">
+        <p class="section__eyebrow">Ваш заказ</p>
+        <h1 class="inner-hero__title" id="cart-title">Корзина</h1>
+        <p class="inner-hero__text">Количество и итоговая стоимость пересчитываются автоматически, а состав корзины хранится в браузере.</p>
+      </section>
+      <section class="section cart-layout" aria-label="Содержимое корзины">
+        <div>
+          <p class="sr-only" id="cart-status" role="status" aria-live="polite"></p>
+          <div class="cart-list" id="cart-list"></div>
+          <div class="empty-state" id="cart-empty">
+            <h2>Корзина пока пуста</h2>
+            <p>Добавьте товары из интерактивного каталога.</p>
+            <a class="button" href="catalog.html">Перейти в каталог</a>
+          </div>
+        </div>
+        <aside class="cart-summary" id="cart-summary" aria-labelledby="summary-title" hidden>
+          <h2 id="summary-title">Итого</h2>
+          <dl class="summary-list">
+            <div><dt>Товары</dt><dd id="cart-subtotal">0 ₽</dd></div>
+            <div><dt>Скидка</dt><dd id="cart-discount">0 ₽</dd></div>
+            <div class="summary-list__total"><dt>К оплате</dt><dd id="cart-total">0 ₽</dd></div>
+          </dl>
+          <form class="promo-form" id="promo-form">
+            <label class="order-form__label" for="promo-code">Промокод</label>
+            <div class="promo-form__row">
+              <input class="order-form__input" id="promo-code" type="text" placeholder="STUDENT10">
+              <button class="button button--secondary" type="submit">Применить</button>
+            </div>
+            <p class="order-form__hint" id="promo-message" role="status"></p>
+          </form>
+          <a class="button cart-summary__checkout" href="order.html">Перейти к заявке</a>
+          <button class="button button--secondary" id="clear-cart" type="button">Очистить корзину</button>
+        </aside>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <p class="site-footer__text"><strong class="site-footer__brand">ShopProject</strong></p>
+        <p class="site-footer__text">© 2026 Учебный проект. Все права защищены.</p>
+        <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
+      </div>
+    </footer>
+    <a class="back-to-top" href="#top" aria-label="Вернуться наверх">↑ Наверх</a>
+  </body>
+</html>

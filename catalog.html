@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Каталог учебных товаров ShopProject с краткими описаниями и ценами.">
+    <meta property="og:title" content="Каталог — ShopProject">
+    <meta property="og:description" content="Подборка товаров учебного интернет-магазина ShopProject.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kefteme105.github.io/kr4-js-shop/catalog.html">
+    <title>Каталог товаров — ShopProject</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/catalog.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-header__logo" href="index.html" aria-label="ShopProject — главная страница">
+        Shop<span class="site-header__accent">Project</span>
+        </a>
+        <nav class="site-nav" aria-label="Основная навигация">
+          <ul class="site-nav__list">
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="index.html">Главная</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="product.html">Товары</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="order.html">Заявка</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="contacts.html">Контакты</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="index.html#popular">Популярные</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <ol class="breadcrumbs__list">
+          <li class="breadcrumbs__item">
+            <a href="index.html" class="breadcrumbs__link">Главная</a>
+          </li>
+          <li aria-current="page" class="breadcrumbs__item">Каталог</li>
+        </ol>
+      </nav>
+      <section class="inner-hero" aria-labelledby="catalog-title">
+        <p class="section__eyebrow">Учебная витрина</p>
+        <h1 id="catalog-title" class="inner-hero__title">Каталог товаров</h1>
+        <p class="inner-hero__text">Девять товаров выводятся из JavaScript-массива. Поиск, фильтрация и сортировка обновляют каталог без перезагрузки.</p>
+      </section>
+      <div class="section catalog-layout">
+        <aside class="catalog-filters" aria-labelledby="filters-title">
+          <p class="section__eyebrow">Параметры</p>
+          <h2 id="filters-title" class="catalog-filters__title">Фильтры</h2>
+          <form class="filter-form" id="catalog-filters" action="catalog.html" method="get">
+            <div class="order-form__field">
+              <label class="order-form__label" for="catalog-search">Поиск по названию</label>
+              <input class="order-form__input" id="catalog-search" type="search" placeholder="Например, планер" autocomplete="off">
+            </div>
+            <div class="order-form__field">
+              <label class="order-form__label" for="catalog-category">Категория</label>
+              <select class="order-form__select" id="catalog-category">
+                <option value="all">Все категории</option>
+                <option value="work">Для работы</option>
+                <option value="popular">Популярное</option>
+                <option value="new">Новинки</option>
+              </select>
+            </div>
+            <div class="order-form__field">
+              <label class="order-form__label" for="catalog-sort">Сортировка</label>
+              <select class="order-form__select" id="catalog-sort">
+                <option value="default">По умолчанию</option>
+                <option value="price-asc">Сначала дешевле</option>
+                <option value="price-desc">Сначала дороже</option>
+                <option value="title">По названию</option>
+                <option value="rating">По рейтингу</option>
+              </select>
+            </div>
+            <div class="filter-form__prices">
+              <div class="order-form__field order-form__field--price">
+                <label for="price-from" class="order-form__label">Цена от</label>
+                <input id="price-from" name="price-from" type="number" min="0" step="100" placeholder="0" class="order-form__input">
+              </div>
+              <div class="order-form__field order-form__field--price">
+                <label for="price-to" class="order-form__label">Цена до</label>
+                <input id="price-to" name="price-to" type="number" min="0" step="100" placeholder="3000" class="order-form__input">
+              </div>
+            </div>
+            <button class="button button--secondary" id="catalog-reset" type="button">Сбросить фильтры</button>
+          </form>
+        </aside>
+        <section class="catalog-products" aria-labelledby="products-title">
+          <div class="section__heading">
+            <p class="section__eyebrow">Все позиции</p>
+            <h2 id="products-title" class="section__title">Товары каталога</h2>
+            <p class="section__description" id="catalog-count">Найдено товаров: 0</p>
+          </div>
+          <p class="sr-only" id="catalog-status" role="status" aria-live="polite"></p>
+          <div class="products-grid products-grid--catalog" id="catalog-grid"></div>
+          <div class="empty-state" id="catalog-empty" hidden>
+            <h3>Ничего не найдено</h3>
+            <p>Измените запрос, категорию или диапазон цены.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <p class="site-footer__text">
+          <strong class="site-footer__brand">ShopProject</strong>
+        </p>
+        <p class="site-footer__text">© 2026 Учебный проект. Все права защищены.</p>
+        <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
+      </div>
+    </footer>
+    <dialog class="order-dialog product-dialog" id="product-dialog" aria-labelledby="product-dialog-title">
+      <div class="order-dialog__header">
+        <h2 class="order-dialog__title" id="product-dialog-title">Товар</h2>
+        <button class="icon-button" id="product-dialog-close" type="button" aria-label="Закрыть описание товара">×</button>
+      </div>
+      <img class="product-dialog__image" id="product-dialog-image" src="images/product-1-640.webp" width="640" height="400" alt="">
+      <p id="product-dialog-description"></p>
+      <p class="product-card__price" id="product-dialog-price"></p>
+      <button class="button" id="product-dialog-cart" type="button">Добавить в корзину</button>
+    </dialog>
+    <a class="back-to-top" href="#top" aria-label="Вернуться наверх">↑ Наверх</a>
+  </body>
+</html>
