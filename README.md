@@ -95,6 +95,4 @@ node --check js/validation.js
 
 Репозиторий: https://github.com/kefteme105/kr4-js-shop
 
-GitHub Pages: https://kefteme105.github.io/kr4-js-shop/
-
 В СДО сдаётся ссылка на итоговый репозиторий.
